@@ -1,0 +1,66 @@
+\chapter{Realisatie}
+\label{ch:realisatie}
+
+In dit hoofdstuk wordt de technische implementatie van de validatiescripts besproken. De oplossing bestaat uit twee hoofdmodules: de Link Checker en de Driver Scanner.
+
+\section{Script 1: De Link Checker}
+Het doel van de Link Checker is om recursief door de documentatiebestanden te scannen en te verifiëren of elke hyperlink verwijst naar een bestaande bestemming.
+
+\subsection{Architectuur}
+Het script begint met het indexeren van alle bestanden. Vervolgens wordt per bestand gezocht naar links. Omdat de documentatie in MDX is geschreven, gebruiken we reguliere expressies om zowel Markdown-links als React-componenten te vinden.
+
+\begin{figure}[H]
+    \centering
+    % TODO: Vervang 'grail' door jouw screenshot: 'code_regex.png'
+    \includegraphics[width=0.9\linewidth]{grail} 
+    \caption{Screenshot van de gebruikte Regex-patronen voor linkdetectie}
+    \label{fig:regex}
+\end{figure}
+
+Zoals te zien in Figuur \ref{fig:regex} worden specifieke patronen gedefinieerd om URLs te isoleren uit de brontekst.
+
+\subsection{Validatie Logica}
+Bij het valideren maken we onderscheid tussen interne en externe links:
+\begin{itemize}
+    \item \textbf{Intern}: Er wordt gecontroleerd of het bestand daadwerkelijk op de schijf staat. Hierbij is een \textit{fuzzy search} algoritme toegepast om bestanden met numerieke prefixen (bijv. \texttt{01-Inleiding.mdx}) correct te vinden.
+    \item \textbf{Extern}: Er wordt een HTTP-request gestuurd.
+\end{itemize}
+
+Om de snelheid te optimaliseren, gebruiken we voor externe links een \texttt{HEAD}-request in plaats van een \texttt{GET}. Hiermee vragen we enkel de metadata op (bestaat de pagina?) zonder de hele inhoud te downloaden.
+
+\begin{figure}[H]
+    \centering
+    % TODO: Vervang 'grail' door jouw screenshot: 'code_validate.png'
+    \includegraphics[width=0.9\linewidth]{grail}
+    \caption{Codefragment van de validatielogica met HEAD-request optimalisatie}
+    \label{fig:validate}
+\end{figure}
+
+\section{Script 2: Driver Documentation Scanner}
+Dit script garandeert dat voor elke Python-driver een handleiding bestaat. Dit gebeurt via statische code-analyse.
+
+\subsection{Gebruik van AST}
+In plaats van de drivers te importeren, gebruiken we de \texttt{ast}-module van Python. Hiermee parsen we de code naar een boomstructuur en zoeken we specifiek naar de \texttt{MANIFEST}-variabele.
+
+\begin{figure}[H]
+    \centering
+    % TODO: Vervang 'grail' door jouw screenshot: 'code_ast.png'
+    \includegraphics[width=0.9\linewidth]{grail}
+    \caption{Gebruik van AST om veilig de MANIFEST-variabele uit drivers te lezen}
+    \label{fig:ast}
+\end{figure}
+
+Figuur \ref{fig:ast} toont hoe we door de syntax tree wandelen (\texttt{ast.walk}) en zoeken naar toewijzingen (\texttt{ast.Assign}). Dit is een veilige manier om data uit code te halen zonder dependencies te laden.
+
+\section{Rapportage}
+De scripts genereren automatisch een Markdown-rapport. Dit formaat is gekozen omdat het naadloos integreert met GitLab.
+
+\begin{figure}[H]
+    \centering
+    % TODO: Vervang 'grail' door jouw screenshot: 'report_output.png'
+    \includegraphics[width=0.8\linewidth]{grail}
+    \caption{Voorbeeld van de gegenereerde Markdown-rapportage}
+    \label{fig:report}
+\end{figure}
+
+Zoals te zien in Figuur \ref{fig:report} krijgt de ontwikkelaar direct een overzicht van gebroken links en ontbrekende documentatie, inclusief de statuscodes.

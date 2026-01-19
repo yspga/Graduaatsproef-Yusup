@@ -1,0 +1,70 @@
+\documentclass[dutch,dit,thesis]{hogentreport}
+
+%--- PACKAGES ------------------------------------------------------------------
+% BELANGRIJK: outputdir moet hier blijven staan voor de Docker build
+\usepackage[outputdir=../output]{minted}
+\usemintedstyle{solarized-light}
+\renewcommand{\MintedPygmentize}{pygmentize}
+\usepackage{float} 
+
+\graphicspath{{../graphics/}}
+
+%--- METADATA ------------------------------------------------------------------
+\author{Yusup Gayyrbekov}
+\supervisor{Dhr. Wim Delvaux}
+\cosupervisor{Dhr. Bart Verheecke}
+\title[Kwaliteitsbewaking van documentatielinks]%
+    {Validatiescripts voor\\driver-documentatie}
+\academicyear{\advance\year by -1 \the\year--\advance\year by 1 \the\year}
+\examperiod{1}
+\degreesought{\IfLanguageName{dutch}{Graduaat in het Programmeren}{Associate Degree in Programming}}
+\partialthesis{false}
+\institution{Eniris}
+
+%% Bibliografie
+\addbibresource{gradproef.bib}
+\addbibresource{../voorstel/voorstel.bib}
+\defbibheading{bibempty}{}
+
+\renewcommand{\cleardoublepage}{\clearpage}
+\renewcommand{\arraystretch}{1.2}
+
+%--- DOCUMENT START ------------------------------------------------------------
+\begin{document}
+
+\frontmatter
+
+\hypersetup{pageanchor=false}
+\maketitle
+\hypersetup{pageanchor=true}
+
+\input{voorwoord}
+\input{samenvatting}
+
+\tableofcontents
+\listoffigures 
+
+%--- KERN ----------------------------------------------------------------------
+\mainmatter{}
+
+\input{inleiding}       
+\input{standvanzaken}   
+\input{methodologie}
+\input{realisatie}      
+\input{conclusie}
+
+%--- BIJLAGEN ------------------------------------------------------------------
+\appendix
+
+\chapter{Onderzoeksvoorstel}
+Het onderwerp van deze graduaatsproef is gebaseerd op een onderzoeksvoorstel dat vooraf werd beoordeeld door de promotor.
+
+\section*{Samenvatting}
+\input{../voorstel/voorstel-inhoud}
+
+%--- BIBLIOGRAFIE --------------------------------------------------------------
+\backmatter{}
+\setlength\bibitemsep{2pt}
+\printbibliography[heading=bibintoc]
+
+\end{document}

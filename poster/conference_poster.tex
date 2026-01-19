@@ -9,78 +9,65 @@
 % Info over de opleiding
 \course{Graduaatsproef}
 \studyprogramme{Graduaat in het Programmeren}
-\academicyear{2022-2023}
+\academicyear{2025-2026}
 \institution{Hogeschool Gent, Valentin Vaerwyckweg 1, 9000 Gent}
 
 % Info over de bachelorproef
-\title{Titel van je graduaatsproef}
-\subtitle{Ondertitel (eventueel)}
-\author{Voornaam Naam}
-\email{voornaam.familienaam@student.hogent.be}
-\supervisor{Voornaam Naam}
-\cosupervisor{Voornaam Naam (Bedrijf)}
-
+\title{Validatiescripts voor driver-documentatie}
+\subtitle{Kwaliteitsbewaking van documentatielinks}
+\author{Yusup Gayyrbekov}
+\email{yusup.gayyrbekov@student.hogent.be}
+\supervisor{Wim Delvaux}
+\cosupervisor{Bart Verheecke (Eniris)}
 % Indien ingevuld, wordt deze informatie toegevoegd aan het einde van de
 % abstract. Zet in commentaar als je dit niet wilt.
 \specialisation{Programmeren}
-\keywords{Lambda-calculus, Scheme}
-\projectrepo{https://github.com/user/repo}
+\keywords{Python, Automatisering, CI/CD, Documentatie}
+% \projectrepo{https://github.com/user/repo}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-It's only a model.
-You don't vote for kings. Who's that then? We found them. Ni! Ni! Ni! Ni!
-The nose? On second thoughts, let's not go there. It is a silly place. Bloody Peasant! And the hat. She's a witch! Where'd you get the coconuts?
+Eniris beschikt over een uitgebreid documentatieplatform voor hun hardware-drivers. Er was echter een probleem met de schaalbaarheid van het onderhoud: links raakten gebroken en nieuwe drivers werden niet automatisch gedocumenteerd. Deze graduaatsproef biedt een oplossing in de vorm van Python-validatiescripts die geïntegreerd zijn in een CI/CD-pipeline, waardoor de documentatie consistent en foutloos blijft.
 \end{abstract}
 
 \begin{multicols}{2} % This is how many columns your poster will be broken into, a portrait poster is generally split into 2 columns
 
-\section{Introductie}
+\section{Doelstelling}
+Het hoofddoel van dit project is het ontwikkelen van een \textit{proof of concept} dat aantoont hoe documentatie automatisch kan worden gegenereerd, gevalideerd en onderhouden op basis van de Python-drivers.
 
-Be quiet! Found them? In Mercia?! The coconut's tropical! But you are dressed as one… Well, what do you want? Knights of Ni, we are but simple travelers who seek the enchanter who lives beyond these woods.
+De focus ligt hierbij op:
+\begin{itemize}
+    \item Schaalbaarheid van het platform.
+    \item Efficiëntie in onderhoud.
+    \item Minimaliseren van manuele interventies door ontwikkelaars.
+\end{itemize}
 
-Well, what do you want? It's only a model. Camelot! We found them. We shall say `Ni' again to you, if you do not appease us.
+\section{Technologieën}
+Voor de realisatie is gebruik gemaakt van een moderne stack:
+\begin{itemize}
+    \item \textbf{Python}: Voor de verwerking van driverinformatie en statische analyse van de code.
+    \item \textbf{MDX}: Voor de flexibele opmaak van de documentatie.
+    \item \textbf{Next.js / Docusaurus}: Als framework voor het documentatieplatform (docs.eniris.be).
+    \item \textbf{GitLab CI/CD}: Voor versiebeheer en de automatisering van de validatiestappen.
+\end{itemize}
+\section{Realisatie}
+Er is een Python-module ontwikkeld die informatie uit de drivers extraheert en deze valideert tegenover de bestaande MDX-documentatie.
+Belangrijke functionaliteiten zijn:
+\begin{itemize}
+    \item Controleren van configuratiestappen.
+    \item Detecteren van gebroken links en inconsistenties.
+    \item Genereren van waarschuwingen in de CI/CD pipeline.
+\end{itemize}
 
-The nose? Shut up! Burn her! I am your king. You don't vote for kings.
 
-You can't expect to wield supreme power just `cause some watery tart threw a sword at you! Well, we did do the nose. I don't want to talk to you no more, you empty-headed animal food trough water! I fart in your general direction! Your mother was a hamster and your father smelt of elderberries! Now leave before I am forced to taunt you a second time!
+\section{Conclusie}
+Het resultaat is een onderhoudsvriendelijk en schaalbaar documentatiesysteem. Dit leidt tot een aanzienlijke tijdsbesparing voor de ontwikkelaars bij Eniris.
+Daarnaast zorgt de automatisering voor consistente en foutloze handleidingen voor de installateurs in het veld, wat de kwaliteit van de service verhoogt.
 
-Why do you think that she is a witch? We want a shrubbery!! I don't want to talk to you no more, you empty-headed animal food trough water! I fart in your general direction! Your mother was a hamster and your father smelt of elderberries! Now leave before I am forced to taunt you a second time!
-
-\section{Experimenten}
-
-A newt? Camelot! Why? No, no, no! Yes, yes. A bit. But she's got a wart.
-
-Shut up! I dunno. Must be a king. Who's that then? Look, my liege! On second thoughts, let's not go there. It is a silly place.
-
-Shut up! Will you shut up?! No, no, no! Yes, yes. A bit. But she's got a wart. He hasn't got shit all over him. It's only a model. It's only a model.
-
-Bring her forward! I don't want to talk to you no more, you empty-headed animal food trough water! I fart in your general direction! Your mother was a hamster and your father smelt of elderberries! Now leave 
-
-\section{Sectie met figuur}
-
-De {\LaTeX} figure-omgeving bepaalt zelf waar een afbeelding komt en dat is meestal niet op de plek in de tekst waar de figure-omgeving gedefinieerd wordt. Als je wilt forceren dat afbeeldingen toch in de flow van de tekst blijven, dan kan je dat zoals hieronder:
-
-\begin{center}
-  \captionsetup{type=figure}
-  \includegraphics[width=1.0\linewidth]{grail}
-  \captionof{figure}{He hasn't got shit all over him. The nose? Where'd you get the coconuts? What do you mean? We shall say `Ni' again to you, if you do not appease us}
-\end{center}
-
-Let er wel op dat dit tot problemen met bladschikking kan leiden.
-
-\section{Conclusies}
-
-Don't underestimate the Force. Oh God, my uncle. How am I ever gonna explain this? I suggest you try it again, Luke. This time, let go your conscious self and act on instinct. Don't be too proud of this technological terror you've constructed. The ability to destroy a planet is insignificant next to the power of the Force.
-
-\section{Toekomstig onderzoek}
-
-I care. So, what do you think of her, Han? No! Alderaan is peaceful. We have no weapons. You can't possibly… I have traced the Rebel spies to her. Now she is my only link to finding their secret base.
-
-Kid, I've flown from one side of this galaxy to the other. I've seen a lot of strange stuff, but I've never seen anything to make me believe there's one all-powerful Force controlling everything. There's no mystical energy field that controls my destiny. It's all a lot of simple tricks and nonsense. You are a part of the Rebel Alliance and a traitor! Take her away! 
-
+\section{Toekomst}
+De huidige workflow kan verder worden uitgebreid met automatische generatie van documentatiepagina's voor nieuwe drivers, zodat handmatige aanmaak volledig overbodig wordt.
 \end{multicols}
 \end{document}

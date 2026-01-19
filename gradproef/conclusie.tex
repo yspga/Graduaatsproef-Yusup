@@ -1,18 +1,86 @@
-%%=============================================================================
-%% Conclusie
-%%=============================================================================
-
-\chapter{Conclusie}%
+\chapter{Conclusie}
 \label{ch:conclusie}
 
-% TODO: Trek een duidelijke conclusie, in de vorm van een antwoord op de
-% onderzoeksvra(a)g(en). Wat was jouw bijdrage aan het onderzoeksdomein en
-% hoe biedt dit meerwaarde aan het vakgebied/doelgroep? 
-% Reflecteer kritisch over het resultaat. In Engelse teksten wordt deze sectie
-% ``Discussion'' genoemd. Had je deze uitkomst verwacht? Zijn er zaken die nog
-% niet duidelijk zijn?
-% Heeft het onderzoek geleid tot nieuwe vragen die uitnodigen tot verder 
-%onderzoek?
+In deze graduaatsproef is onderzocht hoe de kwaliteit en consistentie van technische documentatie bij Eniris geautomatiseerd bewaakt kunnen worden.
 
-\lipsum[76-80]
+\section{Antwoord op de onderzoeksvragen}
 
+Op de hoofdvraag \textit{"Hoe kunnen we de validatie en consistentie tussen Python-drivers en MDX-documentatie automatiseren om de onderhoudbaarheid van het platform te verhogen?"} is een antwoord geformuleerd in de vorm van een werkende Proof of Concept.
+
+\begin{itemize}
+    \item Het is gebleken dat een combinatie van reguliere expressies en bestandsysteemanalyse effectief is voor het valideren van links in een MDX-omgeving.
+    \item Voor de koppeling met drivers is statische code-analyse (AST) een veilige en performante methode gebleken.
+\end{itemize}
+
+De ontwikkelde scripts zijn in staat om een groot deel van het repetitieve controlewerk over te nemen, waardoor de kans op fouten aanzienlijk verkleint.
+
+\section{Mijn bevindingen}
+
+\subsection{Moeilijkheden}
+
+Natuurlijk loopt het ontwikkelen van validatiescripts niet altijd vlotjes en heb ik soms wel eens frustraties ervaren bij het aanmaken van dit project. Maar bij de meeste valkuilen die ik heb meegemaakt besefte ik dat de functionaliteiten eigenlijk redelijk eenvoudig in gebruik zijn, men moet gewoon begrijpen wat er exact gedaan wordt en dan kan je deze functionaliteiten gemakkelijk hergebruiken.
+
+Om te beginnen was het nogal moeizaam voor mij om de structuur van het framework te doorgronden. Zoals ik in mijn tussentijds verslag vermeldde, moest ik in het begin ``sukkelen'' om de architectuur te begrijpen. De codebase is groot en complex, met veel onderlinge afhankelijkheden tussen drivers en documentatie.
+
+Daarnaast vond ik het ook moeilijk om de juiste regex patronen te schrijven voor de MDX-bestanden. De combinatie van standaard Markdown syntax en React componenten maakte het uitdagend om alle links correct te detecteren. Ik heb meerdere iteraties nodig gehad voordat de patronen robuust genoeg waren.
+
+Een specifieke uitdaging was het werken met de \texttt{ast}-module. Hoewel ik al basiservaring had met Python, had ik nog nooit gewerkt met Abstract Syntax Trees. Het concept van code als datastructuur was nieuw voor mij en vergde wat studietijd voordat ik het volledig begreep.
+
+\subsection{Wat ik geleerd heb}
+
+Door deze leerervaring heb ik niet alleen kennis opgedaan van Python en statische code-analyse, maar heb ik ook geleerd hoe professionele softwareontwikkeling werkt in een bedrijfsomgeving.
+
+De belangrijkste lessen die ik meeneem:
+
+\begin{itemize}
+    \item \textbf{Proactieve communicatie:} Bij Eniris moet je zelf op zoek gaan naar informatie. De juiste collega aanspreken voordat je aan een taak begint bespaart veel tijd.
+    \item \textbf{Iteratief ontwikkelen:} Begin simpel en bouw stap voor stap uit. Mijn eerste versie van de Link Checker deed weinig, maar elke iteratie voegde functionaliteit toe.
+    \item \textbf{Documentatie is code:} De koppeling tussen code en documentatie is cruciaal. Als ze niet synchroon lopen, krijgen eindgebruikers verkeerde informatie.
+    \item \textbf{Versiebeheer:} Het werken met Git en GitLab in een professionele context was een waardevolle ervaring. Merge requests, code reviews en CI/CD pipelines zijn essentieel in een team.
+\end{itemize}
+
+\subsection{Vergelijking met schoolprojecten}
+
+Het verschil tussen schoolprojecten en dit stagewerk was significant. Op school werk je vaak met kleine, afgebakende opdrachten waar de requirements duidelijk zijn. Bij Eniris moest ik zelf de scope bepalen, zelf onderzoeken wat de beste aanpak was, en zelf beslissen wanneer iets ``goed genoeg'' was.
+
+Daarnaast was de codebase veel groter dan alles wat ik eerder had gezien. Het navigeren door honderden bestanden en het begrijpen van de samenhang was een uitdaging op zich.
+
+\section{Meerwaarde voor het bedrijf}
+
+De directe meerwaarde voor Eniris is tijdsbesparing en kwaliteitsverhoging. Waar voorheen een ontwikkelaar handmatig moest controleren of links werkten na een refactor, gebeurt dit nu met één commando. De rapportage biedt direct inzicht in de ``gezondheid'' van de documentatie.
+
+Concreet levert dit project op:
+\begin{itemize}
+    \item Automatische detectie van gebroken links bij elke code-wijziging
+    \item Overzicht van drivers die geen documentatie hebben
+    \item Tijdsbesparing van naar schatting meerdere uren per week
+    \item Consistentere documentatie voor installateurs in het veld
+\end{itemize}
+
+\section{Persoonlijke reflectie}
+
+Terugkijkend op de stageperiode van 29 september 2025 tot 23 januari 2026, kan ik stellen dat deze ervaring zeer waardevol was. De start was uitdagend: ik had weinig ervaring met de specifieke frameworks en moest mijn weg zoeken in een grote codebase.
+
+Deze initiële moeilijkheid heeft echter geleid tot een steile leercurve. Ik heb niet alleen mijn Python-kennis verdiept, maar ook geleerd hoe professionele softwareontwikkeling werkt, inclusief versiebeheer, code reviews en het werken in een team. Ik ben geëvolueerd van iemand die kleine taken uitvoerde naar iemand die een structurele oplossing heeft gebouwd voor een reëel bedrijfsprobleem.
+
+Volgens mij is de meest opvallende bevinding die ik heb opgemerkt dat Python zeker geen extreem moeilijke programmeertaal is om aan te leren, maar er moet wel een goede basis zijn. De kennis die ik tijdens de opleiding heb opgedaan van programmeerconcepten, datastructuren en algoritmen was essentieel om de stap naar de praktijk te maken.
+
+\section{Toekomst}
+
+De huidige scripts draaien lokaal. Een logische vervolgstap is de integratie hiervan in de GitLab CI/CD pipelines van Eniris. Hiermee zou de cirkel rond zijn: validatie wordt dan een integraal onderdeel van het ontwikkelproces, waarbij foutieve documentatie het samenvoegen van code kan blokkeren.
+
+Mogelijke uitbreidingen voor de toekomst:
+\begin{itemize}
+    \item Automatisch herstellen van eenvoudige linkfouten
+    \item Genereren van documentatie-stubs voor nieuwe drivers
+    \item Dashboard met metrics over documentatiekwaliteit
+    \item Integratie met Jira voor automatische issue-aanmaak
+\end{itemize}
+
+\section{Conclusie: wat leerde ik hieruit?}
+
+Om dus tot een besluit te komen heeft deze graduaatsproef ervoor gezorgd dat ik niet alleen mijn kennis kon uitbreiden en bijschaven, maar ook kon ontdekken wat professioneel programmeren inhoudt.
+
+Ik heb geleerd dat documentatie net zo belangrijk is als code zelf. Een goed werkende applicatie zonder duidelijke handleiding is voor eindgebruikers waardeloos. Door de brug te slaan tussen code en documentatie heb ik bijgedragen aan een betere ervaring voor de installateurs die dagelijks met het Eniris-platform werken.
+
+Tot slot ben ik er vrij zeker van dat ik Python en de vaardigheden die ik hier heb opgedaan nog zal gebruiken in mijn verdere carrière. De combinatie van automatisering, tekstverwerking en code-analyse is een krachtige toolset die in veel contexten toepasbaar is.
